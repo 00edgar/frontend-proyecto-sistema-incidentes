@@ -11,15 +11,20 @@ export class ApiError extends Error {
   }
 }
 
+const SIN_CONEXION = 'No se pudo conectar con el servidor. Verifica que el backend esté en ejecución.';
+
 const MENSAJES_POR_ESTADO = {
-  0: 'No se pudo conectar con el servidor. Verifica que el backend esté en ejecución.',
+  0: SIN_CONEXION,
   401: 'La clave de acceso no es válida o no se ha configurado. Revísala en la sección Acceso.',
   404: 'El recurso solicitado no existe.',
   408: 'El servidor tardó demasiado en responder. Intenta de nuevo.',
   413: 'La información enviada es demasiado grande.',
   429: 'Se alcanzó el límite de peticiones. Espera unos minutos e intenta de nuevo.',
   500: 'Ocurrió un error inesperado en el servidor.',
+  // 502 y 504 los devuelve el proxy (Vite o nginx) cuando el backend no responde.
+  502: SIN_CONEXION,
   503: 'El servicio no está disponible en este momento.',
+  504: SIN_CONEXION,
 };
 
 export function mensajePorEstado(status) {

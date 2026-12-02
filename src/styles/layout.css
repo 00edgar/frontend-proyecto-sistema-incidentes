@@ -118,7 +118,7 @@
   flex: 1;
 }
 
-.cabecera__menu {
+.cabecera .cabecera__menu {
   display: none;
 }
 
@@ -241,7 +241,7 @@
     padding: 0 var(--espacio-4);
   }
 
-  .cabecera__menu {
+  .cabecera .cabecera__menu {
     display: inline-flex;
   }
 
