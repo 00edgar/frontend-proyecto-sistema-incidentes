@@ -34,6 +34,14 @@ export default function Boton({
     </>
   );
 
+  if (a && (disabled || cargando)) {
+    return (
+      <span className={clases} aria-disabled="true" style={{ opacity: 0.55, cursor: 'not-allowed' }} {...resto}>
+        {contenido}
+      </span>
+    );
+  }
+
   if (a) {
     return (
       <Link to={a} className={clases} {...resto}>
