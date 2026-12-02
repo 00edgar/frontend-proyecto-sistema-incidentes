@@ -36,7 +36,7 @@
 }
 
 .boton--primario {
-  color: #fff;
+  color: var(--texto-sobre-color);
   background: var(--color-primario);
   box-shadow: 0 2px 6px color-mix(in srgb, var(--color-primario) 35%, transparent);
 }
@@ -62,12 +62,12 @@
 }
 
 .boton--exito {
-  color: #fff;
+  color: var(--texto-sobre-color);
   background: var(--color-exito);
 }
 
 .boton--peligro {
-  color: #fff;
+  color: var(--texto-sobre-color);
   background: var(--color-peligro);
 }
 
@@ -321,7 +321,7 @@ select.entrada {
 /* ---------- Filtros ---------- */
 .filtros {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   align-items: end;
   gap: var(--espacio-3);
 }
@@ -679,5 +679,9 @@ select.entrada {
 @media (max-width: 640px) {
   .ocultar-movil {
     display: none;
+  }
+
+  .filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
