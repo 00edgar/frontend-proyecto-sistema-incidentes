@@ -1,0 +1,83 @@
+# Pila completa: MySQL + backend + frontend.
+# Requiere el repositorio del backend clonado junto a este (ruta configurable con BACKEND_PATH):
+#
+#   proyectos/
+#   ├── backend-proyecto-sistema-incidentes/
+#   └── frontend-proyecto-sistema-incidentes/   <- aquí se ejecuta docker compose
+#
+# Uso:
+#   cp .env.docker.example .env.docker     # y completa API_KEY y contraseñas
+#   docker compose --env-file .env.docker up -d --build
+#   Frontend: http://localhost:8080   ·   API: http://localhost:3000/api/v1/health
+
+name: sistema-incidentes
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD en .env.docker}
+      MYSQL_DATABASE: sistema_incidentes
+      MYSQL_USER: ${DB_USER:-incidentes}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env.docker}
+      TZ: UTC
+    volumes:
+      - datos-mysql:/var/lib/mysql
+      # Solo se ejecutan la primera vez, con el volumen vacío.
+      - ${BACKEND_PATH:-../backend-proyecto-sistema-incidentes}/src/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ${SEED_FILE:-../backend-proyecto-sistema-incidentes/src/database/data.sql}:/docker-entrypoint-initdb.d/02-data.sql:ro
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-uroot', '-p${MYSQL_ROOT_PASSWORD}']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    # El backend no incluye Dockerfile: se ejecuta su código con la imagen oficial de Node.
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /app
+    command: sh -c "npm ci --omit=dev --no-audit --no-fund && npm start"
+    volumes:
+      - ${BACKEND_PATH:-../backend-proyecto-sistema-incidentes}:/app
+      - modulos-backend:/app/node_modules
+    environment:
+      PORT: 3000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-incidentes}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: sistema_incidentes
+      API_KEY: ${API_KEY:?Define API_KEY (mínimo 16 caracteres) en .env.docker}
+      TRUST_PROXY: 1
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-300}
+    ports:
+      - '${BACKEND_PORT:-3000}:3000'
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/api/v1/health']
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  frontend:
+    build:
+      context: .
+      args:
+        MODO: ${FRONTEND_MODO:-production}
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:3000
+    ports:
+      - '${FRONTEND_PORT:-8080}:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  datos-mysql:
+  modulos-backend:
