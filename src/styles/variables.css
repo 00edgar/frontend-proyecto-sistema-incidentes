@@ -1,0 +1,99 @@
+/*
+ * Paleta amigable: azul sereno como color principal, verde menta para estados positivos,
+ * ámbar suave para avisos y coral para alertas. Contraste AA sobre fondos claros.
+ */
+:root {
+  color-scheme: light;
+
+  --color-primario: #3b82c4;
+  --color-primario-oscuro: #2c6aa3;
+  --color-primario-suave: #e6f0fa;
+  --color-acento: #2aa39a;
+  --color-acento-suave: #e2f5f3;
+
+  --color-exito: #2f8f5b;
+  --color-exito-suave: #e3f4ea;
+  --color-info: #3b82c4;
+  --color-info-suave: #e6f0fa;
+  --color-aviso: #a86a00;
+  --color-aviso-suave: #fdf1d8;
+  --color-peligro: #c8463d;
+  --color-peligro-suave: #fbe7e5;
+  --color-neutro: #5f6b7a;
+  --color-neutro-suave: #eef1f5;
+
+  --fondo: #f5f7fb;
+  --superficie: #ffffff;
+  --superficie-alterna: #f9fafc;
+  --borde: #e1e6ee;
+  --borde-fuerte: #c9d2df;
+  --texto: #1f2a37;
+  --texto-suave: #5b6778;
+  --texto-tenue: #8590a0;
+
+  --barra-fondo: #1f3b57;
+  --barra-texto: #d8e4f0;
+  --barra-activo: #2f5679;
+
+  --fuente: 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fuente-mono: ui-monospace, 'Cascadia Code', 'Fira Code', Consolas, monospace;
+
+  --radio-sm: 6px;
+  --radio: 10px;
+  --radio-lg: 16px;
+  --radio-pill: 999px;
+
+  --sombra-sm: 0 1px 2px rgb(31 42 55 / 6%);
+  --sombra: 0 2px 8px rgb(31 42 55 / 8%);
+  --sombra-lg: 0 12px 32px rgb(31 42 55 / 16%);
+
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+  --espacio-7: 48px;
+
+  --ancho-barra: 248px;
+  --alto-cabecera: 64px;
+  --transicion: 160ms ease;
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+
+  --color-primario: #6aa8e0;
+  --color-primario-oscuro: #8bbcea;
+  --color-primario-suave: #1d3349;
+  --color-acento: #4cc3b8;
+  --color-acento-suave: #173b38;
+
+  --color-exito: #5cc28a;
+  --color-exito-suave: #18362a;
+  --color-info: #6aa8e0;
+  --color-info-suave: #1d3349;
+  --color-aviso: #f0b54a;
+  --color-aviso-suave: #3d3018;
+  --color-peligro: #f0837a;
+  --color-peligro-suave: #45221f;
+  --color-neutro: #a3adbb;
+  --color-neutro-suave: #2a313b;
+
+  --fondo: #141a21;
+  --superficie: #1c232c;
+  --superficie-alterna: #212934;
+  --borde: #2f3946;
+  --borde-fuerte: #3e4a59;
+  --texto: #e6ebf1;
+  --texto-suave: #aab4c1;
+  --texto-tenue: #7d8896;
+
+  --barra-fondo: #10161d;
+  --barra-texto: #c3cfdc;
+  --barra-activo: #23384d;
+
+  --sombra-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --sombra: 0 2px 8px rgb(0 0 0 / 35%);
+  --sombra-lg: 0 12px 32px rgb(0 0 0 / 50%);
+}
