@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+
+# Compilación y cobertura
+dist/
+coverage/
+*.local
+
+# Variables de entorno con valores reales (las plantillas sí se versionan)
+.env
+.env.*.local
+.env.local
+
+# Registros
+npm-debug.log*
+*.log
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
