@@ -61,6 +61,13 @@ describe('peticion', () => {
   });
 });
 
+describe('mensajes', () => {
+  it('trata el 502 del proxy como backend sin conexión', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('Bad Gateway', { status: 502 }));
+    await expect(peticion('GET', '/incidentes')).rejects.toThrow(/No se pudo conectar/);
+  });
+});
+
 describe('saludApi', () => {
   it('trata el 503 como estado degradado', async () => {
     vi.spyOn(globalThis, 'fetch').mockReturnValue(responder(503, { estado: 'degradado', baseDatos: 'sin conexión' }));
