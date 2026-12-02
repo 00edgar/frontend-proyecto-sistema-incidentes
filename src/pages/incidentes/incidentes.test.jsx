@@ -96,6 +96,7 @@ describe('IncidenteDetalle', () => {
     guardarClave('clave-de-prueba-123456');
     simularApi({
       'GET /incidentes/12': { status: 200, cuerpo: { data: INCIDENTE } },
+      'GET /incidentes/12/consultas-ia': { status: 200, cuerpo: { data: [] } },
       'PATCH /incidentes/12/estado': { status: 200, cuerpo: { data: { ...INCIDENTE, estado: 'EN_PROGRESO' } } },
     });
     renderizar(<IncidenteDetalle />, { ruta: '/incidentes/12', patron: '/incidentes/:id' });
