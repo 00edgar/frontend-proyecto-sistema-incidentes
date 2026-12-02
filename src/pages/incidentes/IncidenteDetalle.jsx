@@ -14,6 +14,7 @@ import { InsigniaOpcion } from '../../components/ui/Insignia.jsx';
 import { useNotificaciones } from '../../components/ui/Notificaciones.jsx';
 import Tarjeta from '../../components/ui/Tarjeta.jsx';
 import NoEncontrado from '../NoEncontrado.jsx';
+import ConsultasIncidente from './ConsultasIncidente.jsx';
 
 /** Siguiente paso sugerido según el estado actual. */
 const SIGUIENTE = {
@@ -86,6 +87,7 @@ export default function IncidenteDetalle() {
               {incidente.descripcion}
             </p>
           </Tarjeta>
+          <ConsultasIncidente incidenteId={incidente.id} />
         </div>
 
         <div className="pila">
