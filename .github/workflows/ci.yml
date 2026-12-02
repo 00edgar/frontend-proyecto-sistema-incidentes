@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  calidad:
+    name: Lint, formato, pruebas y compilación
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - name: Compilar staging
+        run: npm run build:staging
+      - name: Compilar producción
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-produccion
+          path: dist
+          retention-days: 7
+
+  commits:
+    name: Commits convencionales
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validar mensajes
+        run: node scripts/validar-commits.js "origin/${{ github.base_ref }}" "${{ github.event.pull_request.head.sha }}"
+
+  docker:
+    name: Imagen Docker
+    needs: calidad
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir imagen
+        run: docker build -t frontend-sistema-incidentes:ci .
